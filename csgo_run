@@ -1,3 +1,2 @@
 #!/bin/sh
-
 HOME=. steam-runtime/run.sh ./csgo.sh -steam "$@"
