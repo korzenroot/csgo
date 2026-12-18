@@ -1,10 +1,9 @@
 #!/bin/sh
 set -eu
-mkdir -p .steam/sdk64
-curl -L https://github.com/Detanup01/gbe_fork/releases/latest/download/emu-linux-release.tar.bz2|bsdtar -xC.steam/sdk64 --strip-components=3 release/regular/x64/steamclient.so
 curl -L https://github.com/SteamRE/DepotDownloader/releases/latest/download/DepotDownloader-linux-x64.zip|bsdtar x DepotDownloader
 curl -L https://github.com/mikkokko/csgo_gc/releases/latest/download/csgo_gc-ubuntu-latest.zip|bsdtar x csgo_gc csgo_linux64
 chmod +x DepotDownloader csgo_linux64
 ./DepotDownloader -app 730 -depot 731 -branch csgo -dir .
+mkdir -p .steam/sdk64;curl -L https://github.com/Detanup01/gbe_fork/releases/latest/download/emu-linux-release.tar.bz2|bsdtar -xC.steam/sdk64 --strip-components=3 release/regular/x64/steamclient.so
 ./DepotDownloader -app 730 -depot 734 -branch csgo -dir . -username "$1" -password "$2"
 curl -L https://repo.steampowered.com/steamrt1/images/latest-public-beta/steam-runtime.tar.xz|bsdtar x
