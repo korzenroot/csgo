@@ -7,4 +7,4 @@ curl -L https://github.com/mikkokko/csgo_gc/releases/latest/download/csgo_gc-ubu
 chmod +x DepotDownloader srcds_linux
 ./DepotDownloader -app 730 -depot 731 -branch csgo -dir .
 ./DepotDownloader -app 740 -depot 740 -dir . -filelist /dev/fd/0<<""
-regex:^(?!.*cc)
+regex:^(?!.*cc|.*mclient.s)
