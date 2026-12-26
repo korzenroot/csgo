@@ -1,2 +1,2 @@
 #!/bin/sh
-HOME=. steam-runtime/run.sh ./csgo.sh -steam "$@"
+HOME=$PWD steam-runtime/run.sh ./csgo.sh -steam "$@"
