@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-mkdir -p .steam/sdk32
+mkdir -p .steam/sdk32;rm -f bin/steamclient.so
 curl -L https://github.com/SteamRE/DepotDownloader/releases/latest/download/DepotDownloader-linux-x64.zip|bsdtar x DepotDownloader
 curl -L https://github.com/mikkokko/csgo_gc/releases/latest/download/csgo_gc-ubuntu-latest.zip|bsdtar x srcds_linux
 chmod +x DepotDownloader srcds_linux
