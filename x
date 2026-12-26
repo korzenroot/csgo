@@ -1,1 +1,1 @@
-regex:^(?!.*cc)
+regex:^(?!.*cc|.*mclient.s)
