@@ -5,5 +5,5 @@ curl -L https://github.com/SteamRE/DepotDownloader/releases/latest/download/Depo
 curl -L https://github.com/mikkokko/csgo_gc/releases/latest/download/csgo_gc-ubuntu-latest.zip|bsdtar x csgo_gc csgo_linux64
 chmod +x DepotDownloader csgo_linux64
 ./DepotDownloader -app 730 -depot 731 -branch csgo -dir .
-./DepotDownloader -app 730 -depot 734 -branch csgo -dir . -username $1 -password
+./DepotDownloader -app 730 -depot 734 -branch csgo -dir . -username $1 -remember-password
 curl -L https://repo.steampowered.com/steamrt1/images/latest-public-beta/steam-runtime.tar.xz|bsdtar x
