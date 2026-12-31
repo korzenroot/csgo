@@ -2,7 +2,7 @@
 set -eu
 curl -L https://github.com/SteamRE/DepotDownloader/releases/latest/download/DepotDownloader-linux-x64.zip|bsdtar x DepotDownloader;chmod +x DepotDownloader
 ./DepotDownloader -app 4465480 -depot 731 732 -dir . -user $1 -remember-password
-mkdir -p steam_settings;>>steam_settings/custom_broadcasts.txt
+mkdir -p steam_settings;>steam_settings/custom_broadcasts.txt
 printf '[SteamClient]\nExe=csgo.exe\nExeCommandLine=-steam\nAppId=4465480\nSteamClientDll=steamclient.dll\nSteamClient64Dll=csgo.exe\n'>ColdClientLoader.ini
 printf '[main::connectivity]\ndisable_lan_only=1\n'>steam_settings/configs.main.ini
 curl -L https://github.com/Detanup01/gbe_fork/releases/latest/download/emu-win-release-vs22.7z>g;bsdtar -xfg --st=2 *steamclient_experimental/steamclient.dll *steamclient_experimental/steamclient_loader_x86.exe;rm g
