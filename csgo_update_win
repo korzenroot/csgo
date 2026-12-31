@@ -1,8 +1,8 @@
 #!/bin/sh
 set -eu
 curl -L https://github.com/SteamRE/DepotDownloader/releases/latest/download/DepotDownloader-linux-x64.zip|bsdtar x DepotDownloader;chmod +x DepotDownloader
-./DepotDownloader -app 730 -depot 731 -branch csgo -dir .;./DepotDownloader -app 730 -depot 734 -branch csgo -dir . -username $1 -remember-password
-curl -LO https://github.com/Detanup01/gbe_fork/releases/latest/download/emu-win-release-vs22.7z;bsdtar xf emu-win-release-vs22.7z --strip-components=2 release/steamclient_experimental/steamclient.dll release/steamclient_experimental/steamclient_loader_x86.exe;rm *7z
+./DepotDownloader -app 4465480 -depot 731 732 -dir . -user $1 -remember-password
+curl -L https://github.com/Detanup01/gbe_fork/releases/latest/download/emu-win-release-vs22.7z>g;bsdtar xf g --st=2 release/steamclient_experimental/steamclient.dll release/steamclient_experimental/steamclient_loader_x86.exe;rm g
 curl -L https://github.com/mikkokko/csgo_gc/releases/latest/download/csgo_gc-windows-latest.zip|bsdtar x csgo_gc csgo.exe
 mkdir -p steam_settings;>>steam_settings/custom_broadcasts.txt
 printf '[SteamClient]\nExe=csgo.exe\nExeCommandLine=-steam\nSteamClientDll=steamclient.dll\nSteamClient64Dll=csgo.exe'>ColdClientLoader.ini
