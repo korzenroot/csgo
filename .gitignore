@@ -1,6 +1,5 @@
 *
 !.gitignore
-!csgo_run
 !csgo_update
 !csgo_update_win
 !srcds_update
