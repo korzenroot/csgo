@@ -5,5 +5,5 @@ curl -L https://github.com/SteamRE/DepotDownloader/releases/latest/download/Depo
 mkdir -p steam_settings;>>steam_settings/custom_broadcasts.txt
 curl -L https://github.com/Detanup01/gbe_fork/releases/latest/download/emu-win-release-vs22.7z>g;bsdtar -xfg --st=2 *steamclient_experimental/steamclient.dll *steamclient_experimental/steamclient_loader_x86.exe;rm g
 curl -L https://github.com/mikkokko/csgo_gc/releases/latest/download/csgo_gc-windows-latest.zip|bsdtar x csgo_gc csgo.exe
-printf '[SteamClient]\nExe=csgo.exe\nExeCommandLine=-steam\nSteamClientDll=steamclient.dll\nSteamClient64Dll=csgo.exe'>ColdClientLoader.ini
+printf '[SteamClient]\nExe=csgo.exe\nExeCommandLine=-steam\nAppId=4465480\nSteamClientDll=steamclient.dll\nSteamClient64Dll=csgo.exe'>ColdClientLoader.ini
 printf '[main::connectivity]\ndisable_lan_only=1'>steam_settings/configs.main.ini
