@@ -1,2 +1,0 @@
-#!/bin/sh
-HOME=$PWD steam-runtime/run.sh ./csgo.sh -steam "$@"
