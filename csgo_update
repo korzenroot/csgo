@@ -2,7 +2,7 @@
 set -eu
 curl -L https://github.com/SteamRE/DepotDownloader/releases/latest/download/DepotDownloader-linux-x64.zip|bsdtar x DepotDownloader;chmod +x DepotDownloader
 ./DepotDownloader -app 4465480 -depot 731 734 -dir . -user $1 -remember-password
-mkdir -p .steam/sdk64;curl -L https://github.com/Detanup01/gbe_fork/releases/latest/download/emu-linux-release.tar.bz2|bsdtar -xC.steam/sdk64 --st=3 release/regular/x64/steamclient.so
-curl -L https://github.com/mikkokko/csgo_gc/releases/latest/download/csgo_gc-ubuntu-24.04.zip|bsdtar x csgo_gc csgo_linux64;chmod +x csgo_linux64
 mkdir -p .steam/sdk64/steam_settings;>>.steam/sdk64/steam_settings/custom_broadcasts.txt
+curl -L https://github.com/Detanup01/gbe_fork/releases/latest/download/emu-linux-release.tar.bz2|bsdtar -xC.steam/sdk64 --st=3 *regular/x64/steamclient.so
+curl -L https://github.com/mikkokko/csgo_gc/releases/latest/download/csgo_gc-ubuntu-24.04.zip|bsdtar x csgo_gc csgo_linux64;chmod +x csgo_linux64
 curl -L https://repo.steampowered.com/steamrt1/images/latest-public-beta/steam-runtime.tar.xz|bsdtar x
