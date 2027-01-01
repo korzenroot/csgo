@@ -1,7 +1,9 @@
 #!/bin/sh
 set -eu
-mkdir -p $1;cd $1
+mkdir -p "$1/bin";cd "$1"
+[ ${2:-} = crack_only ]||{
 curl -L https://github.com/SteamRE/DepotDownloader/releases/latest/download/DepotDownloader-linux-x64.zip|bsdtar x DepotDownloader;chmod +x DepotDownloader
 echo 'regex:^(?!.*gcc)'|./DepotDownloader -app 740 -dir . -filelist /dev/fd/0
+}
 curl -L https://github.com/Detanup01/gbe_fork/releases/latest/download/emu-linux-release.tar.bz2|bsdtar -xCbin --st=3 */regular/x86/steamclient.so
-curl -L https://github.com/GT-610/csgo-gc/releases/latest/download/csgo_gc-ubuntu-22.04.zip|bsdtar x csgo_gc srcds_linux;chmod +x srcds_linux srcds_run
+curl -L https://github.com/GT-610/csgo-gc/releases/latest/download/csgo_gc-ubuntu-22.04.zip|bsdtar x csgo_gc srcds_linux;chmod +x srcds_*
