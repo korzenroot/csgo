@@ -1,7 +1,8 @@
 #!/bin/sh
 set -eu
+mkdir -p $1;cd $1
 curl -L https://github.com/SteamRE/DepotDownloader/releases/latest/download/DepotDownloader-linux-x64.zip|bsdtar x DepotDownloader;chmod +x DepotDownloader
-./DepotDownloader -app 4465480 -depot 731 734 -dir . -user $1 -remember-password
+./DepotDownloader -app 4465480 -depot 731 734 -dir . -user $2 -remember-password
 mkdir -p .steam/sdk64/steam_settings;>.steam/sdk64/steam_settings/custom_broadcasts.txt
 printf '#!/bin/sh\nHOME=$PWD steam-runtime/run.sh ./csgo.sh -steam "$@"\n'>csgo_run
 curl -L https://repo.steampowered.com/steamrt1/images/latest-public-beta/steam-runtime.tar.xz|bsdtar x
