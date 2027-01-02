@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 mkdir -p "$1/bin";cd "$1"
-[ ${2:-} = crack_only ]||{
+[ ${2-.} = crack_only ]||{
 curl -L https://github.com/SteamRE/DepotDownloader/releases/latest/download/DepotDownloader-linux-x64.zip|bsdtar x DepotDownloader;chmod +x DepotDownloader
 echo 'regex:^(?!.*gcc)'|./DepotDownloader -app 740 -dir . -filelist /dev/fd/0
 }
